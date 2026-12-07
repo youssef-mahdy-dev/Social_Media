@@ -1,0 +1,1 @@
+{"version":3,"file":"verify.email.template.d.ts","sourceRoot":"","sources":["../../../src/utils/email/verify.email.template.ts"],"names":[],"mappings":"AACA,eAAO,MAAM,QAAQ,kCAIlB;IACC,IAAI,EAAE,MAAM,CAAC;IACb,SAAS,EAAE,MAAM,CAAC;IAClB,OAAO,EAAE,MAAM,CAAC;CACnB,KAAG,MAsBH,CAAC"}
