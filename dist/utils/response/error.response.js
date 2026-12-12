@@ -1,8 +1,3 @@
-// import type {
-//   NextFunction,
-//   Request,
-//   Response,
-// } from "express";
 export class ApplicationException extends Error {
     statusCode;
     constructor(message, statusCode = 400, options) {

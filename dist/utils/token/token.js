@@ -1,4 +1,3 @@
-// import { sign, type Secret, type SignOptions } from "jsonwebtoken";
 import jwt, {} from "jsonwebtoken";
 import { BadRequestException, NotFoundException, UnauthorizedException } from "../response/error.response.js";
 import { v4 as uuid } from "uuid";
@@ -112,7 +111,6 @@ export const decodedToken = async ({ authorization, tokenType = TokenTypeEnum.AC
         !decoded.jti) {
         throw new UnauthorizedException("Invalid Token Payload");
     }
-    // Check revoked token
     const revokedToken = await tokenRepo.findOne({
         filter: {
             jti: decoded.jti,
@@ -121,7 +119,6 @@ export const decodedToken = async ({ authorization, tokenType = TokenTypeEnum.AC
     if (revokedToken) {
         throw new UnauthorizedException("Invalid or old login credentials");
     }
-    // Check user existence
     const user = await userRepo.findOne({
         filter: {
             _id: decoded._id,
@@ -130,7 +127,6 @@ export const decodedToken = async ({ authorization, tokenType = TokenTypeEnum.AC
     if (!user) {
         throw new NotFoundException("User Not Found");
     }
-    // Check logout from all devices
     if (user.changeCredentialsTime &&
         user.changeCredentialsTime.getTime() >= decoded.iat * 1000) {
         throw new UnauthorizedException("Logged out from All Devices");

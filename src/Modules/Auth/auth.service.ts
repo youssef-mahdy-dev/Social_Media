@@ -24,7 +24,6 @@ class AuthenticationService {
 
   constructor() {}
 
-  // 1. Signup
   signup = async (
     req: Request,
     res: Response
@@ -52,7 +51,7 @@ class AuthenticationService {
           username,
           email,
           password: await generateHash(password),
-          confirmEmailOTP: await generateHash(otp),
+         confirmEmailOTP: await generateHash(otp),
           confirmEmailOTPExpiresAt: otpExpiration,
         },
       ],
@@ -71,7 +70,6 @@ class AuthenticationService {
     });
   };
 
-  // 2. Login
   login = async (
     req: Request,
     res: Response
@@ -99,7 +97,6 @@ class AuthenticationService {
     });
   };
 
-  // 3. Confirm Email
   confirmEmail = async (
     req: Request,
     res: Response

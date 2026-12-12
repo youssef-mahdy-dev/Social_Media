@@ -1,4 +1,6 @@
 import mongoose, { Schema, Types, type HydratedDocument } from "mongoose";
+import { BadRequestException } from "../../utils/response/error.response.js";
+import { generateHash } from "../../utils/security/hash.js";
 
 export enum GenderEnum {
   MALE = "MALE",
@@ -25,6 +27,9 @@ export interface IUser {
   changeCredentialsTime?: Date;
   profileImage?: string;
   coverImages?: string[];
+  slug: string;
+   wasNew?: boolean;
+   friends?: Types.ObjectId[];
 }
 
 const userSchema = new Schema<IUser>(
@@ -66,6 +71,18 @@ const userSchema = new Schema<IUser>(
     confirmedAt: Date,
     profileImage: String,
     coverImages: [String],
+    slug: {
+      type: String,
+      required: true,
+      minlength: 2,
+      maxlength: 51,
+    },
+    friends: [
+      {
+        type: Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
   },
   {
     timestamps: true,
@@ -75,13 +92,39 @@ const userSchema = new Schema<IUser>(
 userSchema
   .virtual("username")
   .set(function (value: string) {
-    const parts = value.trim().split(/\s+/);
-    this.set("firstName", parts[0] ?? "");
-    this.set("lastName", parts.slice(1).join(" "));
+    const [firstName, lastName] = value.split(" ");
+
+    this.set({
+      firstName,
+      lastName,
+      slug: value.replaceAll(/\s+/g, "-"),
+    });
   })
   .get(function () {
-    return `${this.get("firstName") ?? ""} ${this.get("lastName") ?? ""}`.trim();
+    return `${this.firstName} ${this.lastName}`;
   });
+
+userSchema.pre("validate", async function () {
+  console.log("Pre Validate Hook");
+
+  if (!this.slug?.includes("-")) {
+    throw new BadRequestException(
+      "Slug is required and must hold - like ex: first-name-last-name",
+    );
+  }
+ });
+
+
+
+userSchema.pre(
+  "updateOne",
+  { document: true, query: false },
+ async function () {
+    console.log("Document UpdateOne Hook");
+    console.log(this);
+
+  }
+);
 
 export const UserModel =
   mongoose.models.User || mongoose.model<IUser>("User", userSchema);

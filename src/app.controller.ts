@@ -15,6 +15,9 @@ import userRouter from "./Modules/User/user.controller.js";
 import { createGetPresignedURL, deleteFile, deleteFiles, getFile } from "./utils/multer/s3.config.js";
 import { promisify } from "node:util";
 import { pipeline } from "node:stream";
+import { UserModel } from "./DB/models/user.model.js";
+import { UserRepository } from "./DB/repository/user.repository.js";
+import postRouter from "./Modules/post/post.controller.js"
 
 const createS3WriteStreamPipe = promisify(pipeline);
 
@@ -37,7 +40,10 @@ const bootstrap = async () => {
   app.use(cors(), express.json(), helmet());
   app.use("/api/v1/auth", authRouter);
   app.use("/api/v1/user", userRouter);
+  app.use("/api/v1/post", postRouter);
   app.use(limiter);
+const user = UserModel
+
 
   app.get("/", (req: Request, res: Response) => {
     return res.status(200).json({
@@ -120,42 +126,29 @@ const bootstrap = async () => {
   });
 });
 
-// app.delete("/test-s3/batch", async (req, res) => {
-//   const { keys } = req.body;
+app.delete("/test-s3/batch", async (req, res) => {
+  const { keys } = req.body;
 
-//   if (
-//     !Array.isArray(keys) ||
-//     keys.length === 0 ||
-//     keys.length > 1000 ||
-//     !keys.every((key) => typeof key === "string" && key.length > 0)
-//   ) {
-//     throw new BadRequestException("Invalid keys array");
-//   }
+  if (
+    !Array.isArray(keys) ||
+    keys.length === 0 ||
+    keys.length > 1000 ||
+    !keys.every((key) => typeof key === "string" && key.length > 0)
+  ) {
+    throw new BadRequestException("Invalid keys array");
+  }
 
-//   const results = await deleteFiles({
-//     urls: keys,
-//     // Bucket: process.env.AWS_BUCKET_NAME,
-//   });
+  const results = await deleteFiles({
+    urls: keys,
+  });
 
-//   return res.status(200).json({
-//     message: "Done",
-//     results,
-//   });
-// });
+  return res.status(200).json({
+    message: "Done",
+    results,
+  });
+});
 
 
-app.delete("/test-s3-batch",async (req,res)=>{
-  const {Keys} = req.body ;
-
-  if(!Array.isArray(Keys) ||
-    Keys.length > 1000 ||
-    Keys.length === 0 ||
-    !Keys.every((Key)=>typeof Key === "string" && Key.length > 0 )
-  )
-  await deleteFiles({urls:Keys})
-
-  
-})
 
   app.use("/*dummy", (req: Request, res: Response) => {
     return res.status(404).json({

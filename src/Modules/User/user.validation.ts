@@ -5,34 +5,23 @@ import { fileValidation } from "../../utils/multer/cloud.multer.js";
 
 export const logoutSchema = {
   body: z.strictObject({
-    flag: z.enum(LogoutEnum).default(LogoutEnum.ONLY)
+    flag: z.enum(LogoutEnum).default(LogoutEnum.ONLY),
   }),
 };
+
 export const profileImageSchema = {
   body: z.strictObject({
-    fieldname: generalFields.file.filename,
-       originalname: generalFields.file.originalname,
-       encoding: generalFields.file.encoding,
-       mimetype: generalFields.file.mimetype,
-       size: generalFields.file.size,
-       destination: generalFields.file.destination,
-       filename: generalFields.file.filename,
-       finalPath: generalFields.file.finalPath,
-       path: generalFields.file.path,
+    attachment: generalFields.file(fileValidation.images, "profileImage"),
   }),
 };
+
 export const coverImagesSchema = {
-  files: z.array(
-    z.strictObject({
-      fieldname: z.literal("coverImages"),
-      originalname: generalFields.file.originalname,
-      encoding: generalFields.file.encoding,
-      mimetype: z.enum(fileValidation.images as [string, ...string[]]),
-      size: z.number().max(5 * 1024 * 1024),
-      destination: generalFields.file.destination,
-      filename: generalFields.file.filename,
-      path: generalFields.file.path,
-      finalPath: generalFields.file.finalPath,
-    })
-  ).max(4),
+  files: z
+    .array(
+      generalFields.file(fileValidation.images, "coverImages").refine(
+        (file) => file.size <= 5 * 1024 * 1024,
+        { message: "Each cover image must be at most 5MB" }
+      )
+    )
+    .max(4),
 };

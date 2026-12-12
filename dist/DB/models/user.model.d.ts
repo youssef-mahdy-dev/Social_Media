@@ -20,6 +20,11 @@ export interface IUser {
     confirmedAt?: Date;
     confirmEmailOTPExpiresAt?: Date;
     changeCredentialsTime?: Date;
+    profileImage?: string;
+    coverImages?: string[];
+    slug: string;
+    wasNew?: boolean;
+    friends?: Types.ObjectId[];
 }
 export declare const UserModel: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<IUser, {}, {}, {}, mongoose.Document<unknown, {}, IUser, {}, mongoose.DefaultSchemaOptions> & IUser & Required<{
     _id: Types.ObjectId;

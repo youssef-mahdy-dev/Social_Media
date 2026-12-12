@@ -1,25 +1,4 @@
-// import type {
-//   NextFunction,
-//   Request,
-//   Response,
-// } from "express";
 
-// export interface IError extends Error {
-//   statusCode: number;
-// }
-
-// export const globalErrorHandler = (
-//   err: IError,
-//   req: Request,
-//   res: Response,
-//   next: NextFunction
-// ) => {
-//   return res.status(err.statusCode || 500).json({
-//     message: err.message || "Something went wrong",
-//     stack: process.env.MODE === "DEV" ? err.stack : undefined,
-//     cause: err.cause,
-//   });
-// };
 
 import type { NextFunction, Request, Response } from "express";
 

@@ -10,6 +10,18 @@ export declare const generalFields: {
     password: z.ZodString;
     confirmPassword: z.ZodString;
     otp: z.ZodString;
+    id: z.ZodString;
+    file: (mimetypes: string[], fieldname?: string) => z.ZodObject<{
+        fieldname: z.ZodLiteral<string> | z.ZodString;
+        originalname: z.ZodString;
+        encoding: z.ZodString;
+        mimetype: z.ZodString;
+        size: z.ZodNumber;
+        destination: z.ZodOptional<z.ZodString>;
+        filename: z.ZodOptional<z.ZodString>;
+        finalPath: z.ZodOptional<z.ZodString>;
+        path: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>;
 };
 export {};
 //# sourceMappingURL=validation.middleware.d.ts.map

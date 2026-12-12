@@ -1,4 +1,3 @@
-// import { sign, type Secret, type SignOptions } from "jsonwebtoken";
 
 import jwt,{  type JwtPayload, type Secret, type SignOptions } from "jsonwebtoken";
 import { BadRequestException, NotFoundException, UnauthorizedException } from "../response/error.response.js";
@@ -179,7 +178,6 @@ export const decodedToken = async ({
     throw new UnauthorizedException("Invalid Token Payload");
   }
 
-  // Check revoked token
   const revokedToken = await tokenRepo.findOne({
     filter: {
       jti: decoded.jti,
@@ -192,7 +190,6 @@ export const decodedToken = async ({
     );
   }
 
-  // Check user existence
   const user = await userRepo.findOne({
     filter: {
       _id: decoded._id,
@@ -203,7 +200,6 @@ export const decodedToken = async ({
     throw new NotFoundException("User Not Found");
   }
 
-  // Check logout from all devices
   if (
     user.changeCredentialsTime &&
     user.changeCredentialsTime.getTime() >= decoded.iat * 1000

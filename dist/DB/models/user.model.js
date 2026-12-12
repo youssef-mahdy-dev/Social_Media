@@ -1,4 +1,6 @@
 import mongoose, { Schema, Types } from "mongoose";
+import { BadRequestException } from "../../utils/response/error.response.js";
+import { generateHash } from "../../utils/security/hash.js";
 export var GenderEnum;
 (function (GenderEnum) {
     GenderEnum["MALE"] = "MALE";
@@ -45,18 +47,45 @@ const userSchema = new Schema({
         type: Date,
     },
     confirmedAt: Date,
+    profileImage: String,
+    coverImages: [String],
+    slug: {
+        type: String,
+        required: true,
+        minlength: 2,
+        maxlength: 51,
+    },
+    friends: [
+        {
+            type: Schema.Types.ObjectId,
+            ref: "User",
+        },
+    ],
 }, {
     timestamps: true,
 });
 userSchema
     .virtual("username")
     .set(function (value) {
-    const parts = value.trim().split(/\s+/);
-    this.set("firstName", parts[0] ?? "");
-    this.set("lastName", parts.slice(1).join(" "));
+    const [firstName, lastName] = value.split(" ");
+    this.set({
+        firstName,
+        lastName,
+        slug: value.replaceAll(/\s+/g, "-"),
+    });
 })
     .get(function () {
-    return `${this.get("firstName") ?? ""} ${this.get("lastName") ?? ""}`.trim();
+    return `${this.firstName} ${this.lastName}`;
+});
+userSchema.pre("validate", async function () {
+    console.log("Pre Validate Hook");
+    if (!this.slug?.includes("-")) {
+        throw new BadRequestException("Slug is required and must hold - like ex: first-name-last-name");
+    }
+});
+userSchema.pre("updateOne", { document: true, query: false }, async function () {
+    console.log("Document UpdateOne Hook");
+    console.log(this);
 });
 export const UserModel = mongoose.models.User || mongoose.model("User", userSchema);
 //# sourceMappingURL=user.model.js.map

@@ -18,5 +18,33 @@ export declare abstract class DatabaseRepository<TDocument> {
         update: UpdateQuery<TDocument>;
         options?: MongooseUpdateQueryOptions<TDocument>;
     }): Promise<import("mongoose").UpdateWriteOpResult>;
+    find({ filter, select, options, }: {
+        filter?: QueryFilter<TDocument>;
+        select?: ProjectionType<TDocument>;
+        options?: QueryOptions<TDocument>;
+    }): Promise<import("mongoose").IfAny<TDocument, any, import("mongoose").Document<unknown, {}, TDocument, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<TDocument> & {
+        __v: number;
+    } & import("mongoose").AddDefaultId<TDocument, {}, import("mongoose").DefaultSchemaOptions>>[]>;
+    findOneAndUpdate({ filter, update, select, options, }: {
+        filter?: QueryFilter<TDocument>;
+        update: UpdateQuery<TDocument>;
+        select?: ProjectionType<TDocument>;
+        options?: QueryOptions<TDocument>;
+    }): Promise<import("mongoose").IfAny<TDocument, any, import("mongoose").Document<unknown, {}, TDocument, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<TDocument> & {
+        __v: number;
+    } & import("mongoose").AddDefaultId<TDocument, {}, import("mongoose").DefaultSchemaOptions>> | null>;
+    paginate({ filter, page, size, }: {
+        filter?: QueryFilter<TDocument>;
+        page?: number;
+        size?: number;
+    }): Promise<{
+        docCount: number;
+        limit: number;
+        pages: number;
+        currentPage: number;
+        results: import("mongoose").IfAny<TDocument, any, import("mongoose").Document<unknown, {}, TDocument, {}, import("mongoose").DefaultSchemaOptions> & import("mongoose").Require_id<TDocument> & {
+            __v: number;
+        } & import("mongoose").AddDefaultId<TDocument, {}, import("mongoose").DefaultSchemaOptions>>[];
+    }>;
 }
 //# sourceMappingURL=database.repository.d.ts.map

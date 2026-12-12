@@ -8,7 +8,6 @@ import { createLoginCredentials } from "../../utils/token/token.js";
 class AuthenticationService {
     _userModel = new UserRepository(UserModel);
     constructor() { }
-    // 1. Signup
     signup = async (req, res) => {
         const { username, email, password } = req.body;
         const checkUser = await this._userModel.findOne({
@@ -42,7 +41,6 @@ class AuthenticationService {
             user,
         });
     };
-    // 2. Login
     login = async (req, res) => {
         const { email, password } = req.body;
         const user = await this._userModel.findOne({
@@ -61,7 +59,6 @@ class AuthenticationService {
             refreshToken: refresh_token
         });
     };
-    // 3. Confirm Email
     confirmEmail = async (req, res) => {
         const { email, otp } = req.body;
         const user = await this._userModel.findOne({

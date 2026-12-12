@@ -64,43 +64,6 @@ class UserService {
     });
   };
 
-  // profileImage = async (
-  //   req: Request,
-  //   res: Response,
-  // ): Promise<Response> => {
-  //   const {
-  //     ContentType,
-  //     originalname,
-  //   }: {
-  //     ContentType: string;
-  //     originalname: string;
-  //   } = req.body;
-
-  //   const userId = req.decoded?._id;
-
-  //   if (!userId) {
-  //     throw new UnauthorizedException("User not authenticated");
-  //   }
-
-  //   const { url, Key } = await createPresignedURL({
-  //     ContentType,
-  //     originalname,
-  //     Path: `users/${userId}`,
-  //   });
-
-  //   await this._userModel.updateOne({
-  //     filter: { _id: userId },
-  //     update: {
-  //       profileImage: Key,
-  //     },
-  //   });
-
-  //   return res.status(200).json({
-  //     message: "Done",
-  //     url,
-  //     Key,
-  //   });
-  // };
 
   profileImage = async ( req: Request, res: Response ): Promise<Response> => {
     const {

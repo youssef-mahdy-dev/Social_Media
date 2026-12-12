@@ -1,10 +1,3 @@
-// import {
-//   model,
-//   models,
-//   Schema,
-//   Types,
-//   type HydratedDocument,
-// } from "mongoose";
 import mongoose, { Model, model, Schema, SchemaTypeOptions } from "mongoose";
 export const tokenSchema = new Schema({
     jti: {

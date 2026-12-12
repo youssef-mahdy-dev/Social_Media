@@ -5,6 +5,7 @@ import { BadRequestException } from "../utils/response/error.response.js";
 import { ZodError, ZodType } from "zod";
 
 import * as z from "zod";
+import { Types } from "mongoose";
 
 type KeyReqType = keyof Request;
 
@@ -50,7 +51,6 @@ export const validation = (schema: SchemaType) => {
     return next() as unknown as NextFunction;
   };
 };
-
 export const generalFields = {
   username: z
     .string({ error: "username is required" })
@@ -70,15 +70,25 @@ export const generalFields = {
   confirmPassword: z.string(),
 
   otp: z.string().regex(/^\d{6}$/),
-  file: {
-    fieldname: z.literal("profileImage"),
-    originalname: z.string(),
-    encoding: z.string(),
-    mimetype: z.string(),
-    size: z.number().positive(),
-    destination: z.string(),
-    filename: z.string(),
-    finalPath: z.string(),
-    path: z.string(),
-  },
+
+  id: z
+    .string()
+    .refine((value) => Types.ObjectId.isValid(value), {
+      message: "Invalid ObjectId Format",
+    }),
+
+  file: (mimetypes: string[], fieldname?: string) =>
+    z.object({
+      fieldname: fieldname ? z.literal(fieldname) : z.string(),
+      originalname: z.string(),
+      encoding: z.string(),
+      mimetype: z.string().refine((val) => mimetypes.includes(val), {
+        message: "Invalid file type",
+      }),
+      size: z.number().positive(),
+      destination: z.string().optional(),
+      filename: z.string().optional(),
+      finalPath: z.string().optional(),
+      path: z.string().optional(),
+    }),
 };
