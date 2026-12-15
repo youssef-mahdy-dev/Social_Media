@@ -57,6 +57,7 @@ const userSchema = new Schema<IUser>(
     password: {
       type: String,
       required: true,
+      select:false
     },
     gender: {
       type: String,
@@ -123,7 +124,6 @@ userSchema
   });
 
 userSchema.pre("validate", async function () {
-  console.log("Pre Validate Hook");
 
   if (!this.slug?.includes("-")) {
     throw new BadRequestException(
@@ -136,7 +136,6 @@ userSchema.pre(
   "updateOne",
   { document: true, query: false },
   async function () {
-    console.log("Document UpdateOne Hook");
     console.log(this);
   },
 );

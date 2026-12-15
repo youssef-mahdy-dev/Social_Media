@@ -108,47 +108,6 @@ const user = UserModel
     );
   });
 
-  app.delete("/test-s3", async (req, res) => {
-  const { key } = req.body;
-
-  if (!key || typeof key !== "string") {
-    throw new BadRequestException("Key is required");
-  }
-
-  const results = await deleteFile({
-    Key: key,
-    
-  });
-
-  return res.status(200).json({
-    message: "Done",
-    results,
-  });
-});
-
-app.delete("/test-s3/batch", async (req, res) => {
-  const { keys } = req.body;
-
-  if (
-    !Array.isArray(keys) ||
-    keys.length === 0 ||
-    keys.length > 1000 ||
-    !keys.every((key) => typeof key === "string" && key.length > 0)
-  ) {
-    throw new BadRequestException("Invalid keys array");
-  }
-
-  const results = await deleteFiles({
-    urls: keys,
-  });
-
-  return res.status(200).json({
-    message: "Done",
-    results,
-  });
-});
-
-
 
   app.use("/*dummy", (req: Request, res: Response) => {
     return res.status(404).json({
