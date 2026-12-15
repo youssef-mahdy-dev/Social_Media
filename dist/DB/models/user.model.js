@@ -55,6 +55,13 @@ const userSchema = new Schema({
         minlength: 2,
         maxlength: 51,
     },
+    forgetPasswordOTP: String,
+    forgetPasswordOTPExpiresAt: Date,
+    confirmEmailOTPAttempts: { type: Number, default: 0 },
+    forgetPasswordOTPAttempts: {
+        type: Number,
+        default: 0,
+    },
     friends: [
         {
             type: Schema.Types.ObjectId,

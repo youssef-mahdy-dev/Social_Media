@@ -25,6 +25,10 @@ export interface IUser {
     slug: string;
     wasNew?: boolean;
     friends?: Types.ObjectId[];
+    confirmEmailOTPAttempts?: number;
+    forgetPasswordOTP?: string;
+    forgetPasswordOTPExpiresAt?: Date;
+    forgetPasswordOTPAttempts?: number;
 }
 export declare const UserModel: mongoose.Model<any, {}, {}, {}, any, any, any> | mongoose.Model<IUser, {}, {}, {}, mongoose.Document<unknown, {}, IUser, {}, mongoose.DefaultSchemaOptions> & IUser & Required<{
     _id: Types.ObjectId;

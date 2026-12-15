@@ -28,8 +28,15 @@ export interface IUser {
   profileImage?: string;
   coverImages?: string[];
   slug: string;
-   wasNew?: boolean;
-   friends?: Types.ObjectId[];
+  wasNew?: boolean;
+  friends?: Types.ObjectId[];
+
+  confirmEmailOTPAttempts?: number;
+
+  forgetPasswordOTP?: string;
+  forgetPasswordOTPExpiresAt?: Date;
+
+  forgetPasswordOTPAttempts?: number;
 }
 
 const userSchema = new Schema<IUser>(
@@ -77,6 +84,17 @@ const userSchema = new Schema<IUser>(
       minlength: 2,
       maxlength: 51,
     },
+
+    forgetPasswordOTP: String,
+    forgetPasswordOTPExpiresAt: Date,
+
+    confirmEmailOTPAttempts: { type: Number, default: 0 },
+
+    forgetPasswordOTPAttempts: {
+      type: Number,
+      default: 0,
+    },
+
     friends: [
       {
         type: Schema.Types.ObjectId,
@@ -112,18 +130,15 @@ userSchema.pre("validate", async function () {
       "Slug is required and must hold - like ex: first-name-last-name",
     );
   }
- });
-
-
+});
 
 userSchema.pre(
   "updateOne",
   { document: true, query: false },
- async function () {
+  async function () {
     console.log("Document UpdateOne Hook");
     console.log(this);
-
-  }
+  },
 );
 
 export const UserModel =

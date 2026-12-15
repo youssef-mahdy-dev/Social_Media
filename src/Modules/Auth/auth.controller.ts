@@ -5,10 +5,15 @@ import { validation } from "../../Middlewares/validation.middleware.js";
 import {
    
     confirmEmailSchema,
+    forgetPasswordSchema,
+    resendConfirmationOtpSchema,
+    resetPasswordSchema,
     signUpSchema,
 } from "./auth.validation.js";
 import { authentication } from "../../Middlewares/authentication.middleware.js";
 import { RoleEnum } from "../../DB/models/user.model.js";
+import { otpRequestLimiter } from "../../utils/rate-limit/otp.limiter.js";
+import { TokenTypeEnum } from "../../utils/token/token.js";
 
 const router: Router = Router();
 
@@ -26,6 +31,36 @@ router.patch(
     authService.confirmEmail
 );
 
+router.patch(
+"/forget-password",
+otpRequestLimiter,
+validation(forgetPasswordSchema),
+authService.forgetPassword
+);
+
+router.post(
+"/resend-confirm-otp",
+otpRequestLimiter,
+validation(resendConfirmationOtpSchema),
+authService.resendConfirmationOtp
+);
+
+router.patch(
+"/reset-password",
+otpRequestLimiter,
+validation(resetPasswordSchema),
+authService.resetPassword
+);
+
+
+router.post(
+"/refresh-token",
+authentication({
+tokenType: TokenTypeEnum.REFRESH,
+accessRoles: [RoleEnum.USER, RoleEnum.ADMIN],
+}),
+authService.refreshToken
+);
 router.get(
   "/test-auth",
   authentication({

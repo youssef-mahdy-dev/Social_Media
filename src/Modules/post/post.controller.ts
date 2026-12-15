@@ -29,9 +29,13 @@ router.patch(
 );
 
 
+
+
 router.get(
   "/",
   authentication({tokenType:TokenTypeEnum.ACCESS, accessRoles:[RoleEnum.USER]}),
   postService.getAllPosts
 );
+
+router.use("/:postId/comment", commentRouter);
 export default router;

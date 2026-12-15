@@ -11,5 +11,6 @@ const router = Router();
 router.post("/", authentication({ tokenType: TokenTypeEnum.ACCESS, accessRoles: [RoleEnum.USER] }), validation(createPostSchema), postService.createPost);
 router.patch("/:postId/like", authentication({ tokenType: TokenTypeEnum.ACCESS, accessRoles: [RoleEnum.USER] }), validation(likePostSchema), postService.likePost);
 router.get("/", authentication({ tokenType: TokenTypeEnum.ACCESS, accessRoles: [RoleEnum.USER] }), postService.getAllPosts);
+router.use("/:postId/comment", commentRouter);
 export default router;
 //# sourceMappingURL=post.controller.js.map

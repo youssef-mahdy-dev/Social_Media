@@ -16,8 +16,22 @@ emailEvent.on("confirmEmail", async (data) => {
         console.log("Fail to send Email", error);
     }
 });
+emailEvent.on("resetPassword", async (data) => {
+    try {
+        data.html = template({
+            code: Number(data.verificationCode),
+            firstName: data.username,
+            subject: emailSubject.resetPasswordSubject,
+        });
+        await sendEmail(data);
+    }
+    catch {
+        console.error("Could not send password reset email");
+    }
+});
 export var emailSubject;
 (function (emailSubject) {
     emailSubject["confirmEmailSubject"] = "Please Confirm Your Email";
+    emailSubject["resetPasswordSubject"] = "Reset Your Password";
 })(emailSubject || (emailSubject = {}));
 //# sourceMappingURL=email.events.js.map

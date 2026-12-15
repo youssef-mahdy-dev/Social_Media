@@ -41,3 +41,35 @@ export const confirmEmailSchema = {
         otp: generalFields.otp,
     }),
 };
+
+
+export const forgetPasswordSchema = {
+  body: z.strictObject({
+    email: generalFields.email,
+  }),
+};
+
+
+export const resendConfirmationOtpSchema = {
+  body: forgetPasswordSchema.body.extend({})
+}
+
+
+export const resetPasswordSchema = {
+  body: z
+    .strictObject({
+      email: generalFields.email,
+      otp: generalFields.otp,
+      password: generalFields.password,
+      confirmPassword: generalFields.confirmPassword,
+    })
+    .superRefine((data, ctx) => {
+      if (data.password !== data.confirmPassword) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["confirmPassword"],
+          message: "Password Mismatch",
+        });
+      }
+    }),
+};

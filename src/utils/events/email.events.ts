@@ -6,26 +6,42 @@ import { sendEmail } from "../email/send.email.js";
 export const emailEvent = new EventEmitter();
 
 type IEmail = Omit<Mail.Options, "otp"> & {
-    verificationCode: string;
-    username: string;
+  verificationCode: string;
+  username: string;
 };
 
 emailEvent.on("confirmEmail", async (data: IEmail) => {
-    try {
-        data.subject = emailSubject.confirmEmailSubject;
+  try {
+    data.subject = emailSubject.confirmEmailSubject;
 
-        data.html = template({
-            code: Number(data.verificationCode),
-            firstName: data.username,
-            subject: data.subject,
-        });
+    data.html = template({
+      code: Number(data.verificationCode),
+      firstName: data.username,
+      subject: data.subject,
+    });
 
-        await sendEmail(data);
-    } catch (error) {
-        console.log("Fail to send Email", error);
-    }
+    await sendEmail(data);
+  } catch (error) {
+    console.log("Fail to send Email", error);
+  }
 });
 
-export enum emailSubject{
-    confirmEmailSubject = "Please Confirm Your Email"
+emailEvent.on("resetPassword", async (data: IEmail) => {
+  try {
+   
+    data.html = template({
+      code: Number(data.verificationCode),
+      firstName: data.username,
+      subject: emailSubject.resetPasswordSubject,
+    });
+    await sendEmail(data);
+  } catch {
+    console.error("Could not send password reset email");
+  }
+});
+
+export enum emailSubject {
+  confirmEmailSubject = "Please Confirm Your Email",
+
+  resetPasswordSubject = "Reset Your Password",
 }
